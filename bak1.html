@@ -2,75 +2,77 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>Salon kosmetyczny</title>
-    <link rel="stylesheet" href="styl7.css">
+    <title>Salon rowerowy</title>
+    <link rel="stylesheet" href="styl.css">
 </head>
 <body>
-    <!-- Pierwszy blok po lewej -->
-    <section class="lewy1">
-        <h2>Nasza oferta</h2>
-        <ol>
-            <li><a href="twarz.html">Oczyszczanie twarzy</a>
+
+    <!-- Blok nagłówkowy -->
+    <header>
+        <h1>Dobierz rozmiar ramy roweru do wzrostu</h1>
+    </header>
+
+    <!-- Blok główny -->
+    <main>
+        <h2>Wybierz rodzaj roweru</h2>
+        <form>
+            <label class="klasa_etykiety" title="górski z kołami 29">
+                <input type="radio" name="typ" value="gorski" checked> górski z kołami 29
+            </label>
+            <label class="klasa_etykiety" title="szosa">
+                <input type="radio" name="typ" value="szosa"> szosa
+            </label>
+            <label class="klasa_etykiety" title="trekking">
+                <input type="radio" name="typ" value="trekking"> trekking
+            </label>
+        </form>
+
+        <h2>Podaj swój wzrost</h2>
+        <input type="range" id="suwakWzrostu" min="100" max="220" value="150">
+        <input type="number" id="poleWzrostu" value="150">
+        <br><br>
+        <button type="button" class="klasa_etykiety" id="przyciskSprawdz">Sprawdź</button>
+        <p id="wynik"></p>
+    </main>
+
+    <!-- Blok boczny -->
+    <aside>
+        <h1>Polecane firmy</h1>
+        <p class="logo1 prawa">cup</p>
+        <p class="logo2">glass</p>
+        <p class="logo1 srodek">spoon</p>
+        <p class="logo2 prawa">teaspoon</p>
+        <p class="logo1">fork</p>
+    </aside>
+
+    <!-- Pierwszy blok stopki -->
+    <footer>
+        <h4>Oferowane typy rowerów</h4>
+        <ul>
+            <li>górskie
                 <ul>
-                    <li>Peeling</li>
-                    <li>Maska</li>
+                    <li>koła 29 cali</li>
+                    <li>koła 26 cali</li>
                 </ul>
             </li>
-            <li>Masaż</li>
-            <li>Makijaż</li>
-        </ol>
-        <a href="index.html">Strona główna</a>
-    </section>
-
-    <!-- Pierwszy blok po prawej -->
-    <section class="prawy1">
-        <h1>Usługi kosmetyczne</h1>
-    </section>
-
-    <!-- Drugi blok po lewej -->
-    <section class="lewy2">
-        <img src="obraz1.jpg" alt="Personel">
-    </section>
-
-    <!-- Drugi blok po prawej (specyficzny dla strony twarz.html) -->
-    <section class="prawy2">
-        <h3>Kalkulator ceny wizyty</h3>
-        
-        <input type="checkbox" id="peeling"> Peeling<br>
-        <input type="checkbox" id="maska"> Maska<br>
-        <input type="checkbox" id="masaz"> Masaż twarzy<br>
-        <input type="checkbox" id="makijaz"> Makijaż<br><br>
-        
-        <button onclick="obliczCene()">Oblicz cenę</button>
-        
-        <p id="wynik">Cena zabiegów: 0</p>
-    </section>
-
-    <!-- Stopka -->
-    <footer>
-        <p>Autor: 00000000000</p> <!-- Zastąp swoim numerem PESEL / zdającego -->
+            <li>szosowe</li>
+            <li>miejskie</li>
+        </ul>
     </footer>
 
-    <!-- Skrypt JavaScript (możesz też przenieść go do osobnego pliku .js) -->
-    <script>
-        function obliczCene() {
-            let suma = 0;
-            
-            if (document.getElementById('peeling').checked) {
-                suma += 45;
-            }
-            if (document.getElementById('maska').checked) {
-                suma += 30;
-            }
-            if (document.getElementById('masaz').checked) {
-                suma += 20;
-            }
-            if (document.getElementById('makijaz').checked) {
-                suma += 50;
-            }
-            
-            document.getElementById('wynik').innerHTML = "Cena zabiegów: " + suma;
-        }
-    </script>
+    <!-- Drugi blok stopki -->
+    <footer>
+        <h4>Informacje</h4>
+        <table>
+            <tr>
+                <td>Autor: </td>
+                <td>00000000000</td> <!-- Wpisz swój numer zdającego (PESEL) -->
+            </tr>
+            <tr>
+                <td>Aktualna data: </td>
+                <td id="dataAktualna"></td>
+            </tr>
+        </table>
+    </footer>
 </body>
 </html>
